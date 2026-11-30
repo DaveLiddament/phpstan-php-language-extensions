@@ -61,7 +61,7 @@ fi
 if ! command -v composer >/dev/null; then
   step "Installing Composer"
   tmp="$(mktemp -d)"
-  curl -fsSLo "$tmp/composer.phar" https://getcomposer.org/download/latest-stable/composer.phar
+  curl -fsSL --compressed -o "$tmp/composer.phar" https://getcomposer.org/download/latest-stable/composer.phar
   curl -fsSLo "$tmp/composer.phar.sha256" https://getcomposer.org/download/latest-stable/composer.phar.sha256
   echo "$(cat "$tmp/composer.phar.sha256")  $tmp/composer.phar" | sha256sum -c --quiet
   sudo install -m 0755 "$tmp/composer.phar" /usr/local/bin/composer
