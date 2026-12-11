@@ -27,11 +27,6 @@ jobs:
           - "8.6"
         operating-system:
           - "ubuntu-22.04"
-        include:
-          # phpstan-rule-test-helper (dev only) does not allow PHP 8.6 yet.
-          # Remove once a release that does is required in composer.json.
-          - php-version: "8.6"
-            composer-flags: "--ignore-platform-req=php+"
 
     steps:
       - name: "Checkout"
@@ -57,11 +52,11 @@ jobs:
 
       - name: "Install lowest dependencies"
         if: ${{ matrix.dependencies == 'lowest' }}
-        run: "composer update --prefer-lowest --no-interaction --no-progress ${{ matrix.composer-flags }}"
+        run: "composer update --prefer-lowest --no-interaction --no-progress"
 
       - name: "Install highest dependencies"
         if: ${{ matrix.dependencies == 'highest' }}
-        run: "composer update --no-interaction --no-progress ${{ matrix.composer-flags }}"
+        run: "composer update --no-interaction --no-progress"
 
       - name: "Full CI"
         run: "composer ci"
