@@ -58,7 +58,7 @@ docker compose run --rm php83 composer cs-fix
 To run all validations in every supported PHP version, you can use the following command:
 
 ```shell
-for v in 83 84 85; do docker compose run --rm php$v composer ci || break; done
+for v in 83 84 85 86; do docker compose run --rm php$v composer ci || break; done
 ```
 
 See [composer.json](/composer.json) section `scripts` for all available scripts.

@@ -26,3 +26,9 @@ services:
         PHP_VERSION: "8.5-"
     extends:
       service: latest
+  php86:
+    build:
+      args:
+        PHP_VERSION: "8.6-"
+    extends:
+      service: latest
